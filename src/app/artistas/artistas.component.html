@@ -1,0 +1,60 @@
+<h1>Artistas</h1>
+
+<section>
+  <h2>Novo Artista</h2>
+
+  <form (ngSubmit)="criar()">
+    <div>
+      <label for="nome">Nome</label>
+      <input [(ngModel)]="nome" name="nome" id="nome" required />
+    </div>
+
+    <div>
+      <label for="pais">País</label>
+      <input [(ngModel)]="pais" name="pais" id="pais" required />
+    </div>
+
+    <div>
+      <label for="genero">Gênero</label>
+      <input [(ngModel)]="genero" name="genero" id="genero" required />
+    </div>
+
+    <div>
+      <label for="ano">Ano de estreia</label>
+      <input type="number" [(ngModel)]="ano_estreia" name="ano_estreia" id="ano" required />
+    </div>
+
+    <button type="submit" [disabled]="salvando">Salvar</button>
+  </form>
+
+  @if (erro) {
+    <p style="color: red;">{{ erro }}</p>
+  }
+</section>
+
+<hr>
+
+<section>
+  <h2>Lista</h2>
+
+  <button (click)="carregar()" [disabled]="carregando">Recarregar</button>
+
+  @if (carregando) {
+    <p>Carregando...</p>
+  } @else {
+
+    @if (artistas.length === 0) {
+      <p>Nenhum artista cadastrado.</p>
+    } @else {
+      <ul>
+        @for (a of artistas; track a._id) {
+          <li>
+            <strong>{{ a.nome }}</strong> - {{ a.pais }} - {{ a.genero }} - {{ a.ano_estreia }}
+            <button (click)="excluir(a._id)">Excluir</button>
+          </li>
+        }
+      </ul>
+    }
+  }
+  
+</section>

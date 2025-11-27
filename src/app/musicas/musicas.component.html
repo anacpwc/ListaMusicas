@@ -1,0 +1,65 @@
+<h1>Músicas</h1>
+
+<section>
+  <h2>Nova Música</h2>
+
+  <form (ngSubmit)="criar()">
+    <div>
+      <label for="titulo">Título</label>
+      <input [(ngModel)]="titulo" name="titulo" id="titulo" required />
+    </div>
+
+    <div>
+      <label for="artista">Artista</label>
+      <input [(ngModel)]="artista" name="artista" id="artista" required />
+    </div>
+
+    <div>
+      <label for="ano">Ano</label>
+      <input type="number" [(ngModel)]="ano" name="ano" id="ano" required />
+    </div>
+
+    <div>
+      <label for="genero">Gênero</label>
+      <input [(ngModel)]="genero" name="genero" id="genero" required />
+    </div>
+
+    <div>
+      <label for="duracao">Duração (segundos)</label>
+      <input type="number" [(ngModel)]="duracao_seg" name="duracao_seg" id="duracao" required />
+    </div>
+
+    <button type="submit" [disabled]="salvando">Salvar</button>
+  </form>
+
+  @if (erro) {
+    <p style="color: red;">{{ erro }}</p>
+  }
+</section>
+
+<hr>
+
+<section>
+  <h2>Lista</h2>
+
+  <button (click)="carregar()" [disabled]="carregando">Recarregar</button>
+
+  @if (carregando) {
+    <p>Carregando...</p>
+  } @else {
+
+    @if (musicas.length === 0) {
+      <p>Nenhuma música cadastrada.</p>
+    } @else {
+      <ul>
+        @for (m of musicas; track m._id) {
+          <li>
+            <strong>{{ m.titulo }}</strong> — {{ m.artista }} — {{ m.ano }} — 
+            {{ m.genero }} — {{ m.duracao_seg }}s
+            <button (click)="excluir(m._id)">Excluir</button>
+          </li>
+        }
+      </ul>
+    }
+  }
+</section>
